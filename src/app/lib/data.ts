@@ -25,7 +25,7 @@ export const initialItems: Item[] = [
   },
   {
     id: "item-2",
-    name: "Daffy Ducks",
+    name: "Chocolate Bar",
     price: 4,
     ...getImageData("item-2"),
     popularity: 0,
