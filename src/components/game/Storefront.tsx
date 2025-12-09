@@ -23,7 +23,7 @@ export function Storefront({ items, selectedStudent, onPurchase }: StorefrontPro
 
   return (
     <>
-      <Card className="shadow-md bg-yellow-100">
+      <Card className="shadow-md bg-red-100">
         <CardHeader>
             <CardTitle className="font-headline text-xl">Classroom Store</CardTitle>
         </CardHeader>
