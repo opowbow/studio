@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Plus, Banknote } from "lucide-react";
+import { Loader2, Plus, Banknote, ChevronDown } from "lucide-react";
 import { walletColors } from "@/app/lib/colors";
 import { cn } from "@/lib/utils";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 type AdminPanelProps = {
   onAddStudent: (name: string, color: string) => void;
@@ -18,10 +19,12 @@ type AdminPanelProps = {
 export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminPanelProps) {
   const [studentName, setStudentName] = useState("");
   const [selectedColor, setSelectedColor] = useState(walletColors[0]);
+  const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
 
   const handleAddClick = () => {
     onAddStudent(studentName, selectedColor);
     setStudentName("");
+    setIsAddStudentOpen(false);
   };
 
   return (
@@ -31,40 +34,50 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
         <CardDescription>Manage students and simulate economic events.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="student-name">New Student Name</Label>
-          <div className="flex gap-2">
-            <Input
-              id="student-name"
-              placeholder="e.g., Ada Lovelace"
-              value={studentName}
-              onChange={(e) => setStudentName(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleAddClick()}
-            />
-            <Button onClick={handleAddClick} aria-label="Add new student">
-              <Plus className="mr-2 h-4 w-4" /> Add
+        <Collapsible open={isAddStudentOpen} onOpenChange={setIsAddStudentOpen}>
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" className="w-full justify-between">
+              <span><Plus className="inline-block mr-2 h-4 w-4" /> Add New Student</span>
+              <ChevronDown className={cn("h-4 w-4 transition-transform", isAddStudentOpen && "rotate-180")} />
             </Button>
-          </div>
-        </div>
-        <div className="space-y-2">
-            <Label>Student Wallet Color</Label>
-            <div className="flex flex-wrap gap-2">
-                {walletColors.map(color => (
-                    <button
-                        key={color}
-                        type="button"
-                        className={cn(
-                            "h-8 w-8 rounded-full border-2 transition-transform",
-                            selectedColor === color ? "ring-2 ring-primary ring-offset-2 scale-110" : "hover:scale-110",
-                            color
-                        )}
-                        style={{ backgroundColor: color.startsWith('bg-') ? undefined : color}}
-                        onClick={() => setSelectedColor(color)}
-                        aria-label={`Select color ${color}`}
-                    />
-                ))}
+          </CollapsibleTrigger>
+          <CollapsibleContent className="space-y-4 pt-4">
+            <div className="space-y-2">
+              <Label htmlFor="student-name">New Student Name</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="student-name"
+                  placeholder="e.g., Ada Lovelace"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleAddClick()}
+                />
+                <Button onClick={handleAddClick} aria-label="Add new student">
+                  <Plus className="mr-2 h-4 w-4" /> Add
+                </Button>
+              </div>
             </div>
-        </div>
+            <div className="space-y-2">
+                <Label>Student Wallet Color</Label>
+                <div className="flex flex-wrap gap-2">
+                    {walletColors.map(color => (
+                        <button
+                            key={color}
+                            type="button"
+                            className={cn(
+                                "h-8 w-8 rounded-full border-2 transition-transform",
+                                selectedColor === color ? "ring-2 ring-primary ring-offset-2 scale-110" : "hover:scale-110",
+                                color
+                            )}
+                            style={{ backgroundColor: color.startsWith('bg-') ? undefined : color}}
+                            onClick={() => setSelectedColor(color)}
+                            aria-label={`Select color ${color}`}
+                        />
+                    ))}
+                </div>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       </CardContent>
       <CardFooter>
         <Button onClick={onPrintMoney} disabled={isBankRunning} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
