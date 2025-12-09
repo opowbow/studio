@@ -23,9 +23,9 @@ export function Storefront({ items, selectedStudent, onPurchase }: StorefrontPro
 
   return (
     <>
-      <Card className="shadow-md bg-red-100">
+      <Card className="shadow-md bg-destructive">
         <CardHeader>
-            <CardTitle className="font-headline text-xl">Classroom Store</CardTitle>
+            <CardTitle className="font-headline text-xl text-destructive-foreground">Classroom Store</CardTitle>
         </CardHeader>
         <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
