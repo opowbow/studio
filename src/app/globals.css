@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 346 84% 96%; /* Light Pink */
+    --background: 48 96% 85%; /* Light Yellow */
     --foreground: 222.2 84% 4.9%;
     --card: 200 100% 97%; /* Lighter Blue */
     --card-foreground: 222.2 84% 4.9%;
@@ -18,7 +18,7 @@
     --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 346 84% 61%; /* Reddish-Pink */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%; /* Red */
+    --destructive: 0 100% 50%; /* Firetruck Red */
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
