@@ -45,7 +45,7 @@ Based on the current inflation rate and the popularity of each item in the store
 
 Consider that higher inflation rates should lead to proportionally higher price increases. More popular items should also increase in price more than less popular ones.
 
-Ensure that the new prices are reasonable and make sense within the context of a classroom economy.
+Ensure that the new prices are reasonable and make sense within the context of a classroom economy. If an item has low popularity, its price can remain the same or increase only slightly, even with inflation. New prices should always be whole numbers.
 
 Here's the current situation:
 
