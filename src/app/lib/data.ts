@@ -24,13 +24,6 @@ export const initialItems: Item[] = [
     popularity: 0,
   },
   {
-    id: "item-2",
-    name: "Daffy Ducks",
-    price: 4,
-    ...getImageData("item-2"),
-    popularity: 0,
-  },
-  {
     id: "item-3",
     name: "Sticker Sheet",
     price: 6,
