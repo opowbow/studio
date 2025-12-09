@@ -50,5 +50,12 @@ export const initialItems: Item[] = [
     price: 12,
     ...getImageData("item-6"),
     popularity: 0,
+  },
+  {
+    id: "item-7",
+    name: "Apple",
+    price: 5,
+    ...getImageData("item-7"),
+    popularity: 0,
   }
 ];
