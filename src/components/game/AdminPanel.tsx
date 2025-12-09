@@ -80,13 +80,32 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
         </Collapsible>
       </CardContent>
       <CardFooter>
-        <Button onClick={onPrintMoney} disabled={isBankRunning} className="w-full" style={{ backgroundColor: 'hsl(142.1 76.2% 36.3%)', color: 'hsl(0 0% 98%)' }}>
+        <Button 
+            onClick={onPrintMoney} 
+            disabled={isBankRunning} 
+            className="w-full text-lg font-bold relative overflow-hidden" 
+            style={{ backgroundColor: 'hsl(142.1 76.2% 36.3%)', color: 'hsl(0 0% 98%)' }}
+        >
           {isBankRunning ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
             <Banknote className="mr-2 h-4 w-4" />
           )}
-          {isBankRunning ? "Simulating Inflation..." : "Print More Money"}
+          
+          <span className="z-10 relative">
+            {isBankRunning ? "Simulating Inflation..." : "Print More Money"}
+          </span>
+
+          {!isBankRunning && (
+            <div className="absolute inset-0 pointer-events-none">
+                <span className="currency-symbol" style={{'--i': 1} as React.CSSProperties}>$</span>
+                <span className="currency-symbol" style={{'--i': 2} as React.CSSProperties}>€</span>
+                <span className="currency-symbol" style={{'--i': 3} as React.CSSProperties}>£</span>
+                <span className="currency-symbol" style={{'--i': 4} as React.CSSProperties}>¥</span>
+                <span className="currency-symbol" style={{'--i': 5} as React.CSSProperties}>$</span>
+                <span className="currency-symbol" style={{'--i': 6} as React.CSSProperties}>€</span>
+            </div>
+          )}
         </Button>
       </CardFooter>
     </Card>
