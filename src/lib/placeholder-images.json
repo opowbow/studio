@@ -8,9 +8,9 @@
     },
     {
       "id": "item-2",
-      "description": "Chocolate Bar",
-      "imageUrl": "https://images.unsplash.com/photo-1579582236933-404c381cce29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaG9jb2xhdGUlMjBiYXJ8ZW58MHx8fHwxNzY1NzUyMzIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "chocolate bar"
+      "description": "Daffy Ducks",
+      "imageUrl": "https://images.unsplash.com/photo-1588691522856-1147e453818e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxydWJiZXIlMjBkdWNrfGVufDB8fHx8MTc2NTI0MzE5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rubber duck"
     },
     {
       "id": "item-3",
