@@ -16,7 +16,7 @@
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 346 84% 61%; /* Reddish-Pink */
+    --accent: 346.8 77.2% 49.8%; /* Raspberry */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 100% 50%; /* Firetruck Red */
     --destructive-foreground: 0 0% 98%;
@@ -52,7 +52,7 @@
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 346 84% 61%;
+    --accent: 346.8 77.2% 49.8%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -97,7 +97,7 @@
       @apply text-foreground bg-transparent;
     }
     25%, 75% {
-      @apply text-accent-foreground bg-accent/20;
+      @apply text-green-500 bg-green-100;
     }
   }
 
@@ -106,7 +106,7 @@
       @apply text-foreground bg-transparent;
     }
     25%, 75% {
-      @apply text-destructive-foreground bg-destructive/20;
+      @apply text-red-500 bg-red-100;
     }
   }
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Coins, ShoppingCart, Sparkles } from "lucide-react";
+import { Coins, ShoppingCart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { Item, Student } from "@/app/lib/types";
@@ -11,11 +11,10 @@ import type { Item, Student } from "@/app/lib/types";
 type StoreItemCardProps = {
   item: Item;
   onPurchase: (itemId: string) => void;
-  onVisualize: (item: Item) => void;
   selectedStudent: Student | undefined;
 };
 
-export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent }: StoreItemCardProps) {
+export function StoreItemCard({ item, onPurchase, selectedStudent }: StoreItemCardProps) {
   const canAfford = selectedStudent ? selectedStudent.wallet >= item.price : false;
   const isPurchaseDisabled = !selectedStudent || !canAfford;
 
@@ -49,13 +48,9 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent }
         </div>
       </CardContent>
       <CardFooter className="flex-col sm:flex-row gap-2">
-        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-pink-500 hover:bg-pink-600 text-white">
           <ShoppingCart className="mr-2 h-4 w-4" />
           Buy
-        </Button>
-        <Button onClick={() => onVisualize(item)} variant="outline" className="w-full">
-          <Sparkles className="mr-2 h-4 w-4" />
-          Visualize
         </Button>
       </CardFooter>
     </Card>

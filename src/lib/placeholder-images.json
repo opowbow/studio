@@ -8,9 +8,9 @@
     },
     {
       "id": "item-2",
-      "description": "Bouncy Ball",
-      "imageUrl": "https://images.unsplash.com/photo-1575364289437-fb1411424227?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMGJhbGx8ZW58MHx8fHwxNzY1MzAwMTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "beach ball"
+      "description": "Daffy Ducks",
+      "imageUrl": "https://images.unsplash.com/photo-1608257222301-52a84f937ebe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydWJiZXIlMjBkdWNrfGVufDB8fHx8MTc2NTM4NjI3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rubber duck"
     },
     {
       "id": "item-3",
