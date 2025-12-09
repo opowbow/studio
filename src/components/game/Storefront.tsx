@@ -23,12 +23,15 @@ export function Storefront({ items, selectedStudent, onPurchase }: StorefrontPro
 
   return (
     <>
-      <Card className="shadow-md bg-destructive">
-        <CardHeader>
+      <Card 
+        className="shadow-md bg-destructive bg-cover bg-center"
+        style={{backgroundImage: "url('https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"}}
+      >
+        <CardHeader className="bg-black/50 backdrop-blur-sm rounded-t-lg">
             <CardTitle className="font-headline text-xl text-destructive-foreground">Classroom Store</CardTitle>
         </CardHeader>
-        <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <CardContent className="bg-black/30 backdrop-blur-sm rounded-b-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-6">
                 {items.map((item) => (
                 <StoreItemCard
                     key={item.id}
