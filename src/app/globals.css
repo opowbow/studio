@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    --background: 0 0% 96.1%;
+    --background: 346 84% 96%; /* Light Pink */
     --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
+    --card: 200 100% 97%; /* Lighter Blue */
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 38 92% 50%;
+    --primary: 38 92% 50%; /* Orange */
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 346 84% 61%;
+    --accent: 346 84% 61%; /* Reddish-Pink */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84.2% 60.2%; /* Red */
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 38 92% 50%;
-    --chart-1: 38 92% 50%;
-    --chart-2: 0 84% 60%;
-    --chart-3: 48 96% 53%;
-    --chart-4: 200 100% 50%;
-    --chart-5: 346 84% 61%;
+    --ring: 38 92% 50%; /* Orange */
+    --chart-1: 38 92% 50%; /* Orange */
+    --chart-2: 0 84% 60%; /* Red */
+    --chart-3: 48 96% 53%; /* Yellow */
+    --chart-4: 200 100% 50%; /* Light Blue */
+    --chart-5: 346 84% 61%; /* Reddish-Pink */
     --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 200 100% 97%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent: 346 84% 96%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
