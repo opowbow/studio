@@ -11,6 +11,7 @@ export type Student = {
   name: string;
   wallet: number;
   transactions: Transaction[];
+  color: string;
   justUpdated?: 'positive' | 'negative';
 };
 

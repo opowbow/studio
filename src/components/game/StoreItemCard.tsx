@@ -20,7 +20,7 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent }
   const isPurchaseDisabled = !selectedStudent || !canAfford;
 
   return (
-    <Card className="flex flex-col shadow-md hover:shadow-lg transition-shadow duration-300">
+    <Card className="flex flex-col shadow-md hover:shadow-lg transition-shadow duration-300 bg-blue-100">
       <CardHeader>
         <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
       </CardHeader>
@@ -49,7 +49,7 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent }
         </div>
       </CardContent>
       <CardFooter className="flex-col sm:flex-row gap-2">
-        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full">
+        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-pink-400 hover:bg-pink-500 text-white">
           <ShoppingCart className="mr-2 h-4 w-4" />
           Buy
         </Button>

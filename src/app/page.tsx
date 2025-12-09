@@ -18,7 +18,7 @@ export default function Home() {
   const [isBankRunning, setIsBankRunning] = useState(false);
   const { toast } = useToast();
 
-  const handleAddStudent = (name: string) => {
+  const handleAddStudent = (name: string, color: string) => {
     if (name.trim() === "") {
       toast({
         variant: "destructive",
@@ -49,6 +49,7 @@ export default function Home() {
       name: name.trim(),
       wallet: 10,
       transactions: [initialTransaction],
+      color,
       justUpdated: 'positive'
     };
     setStudents((prev) => [...prev, newStudent]);

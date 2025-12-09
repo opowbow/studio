@@ -6,18 +6,21 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Plus, Banknote } from "lucide-react";
+import { walletColors } from "@/app/lib/colors";
+import { cn } from "@/lib/utils";
 
 type AdminPanelProps = {
-  onAddStudent: (name: string) => void;
+  onAddStudent: (name: string, color: string) => void;
   onPrintMoney: () => void;
   isBankRunning: boolean;
 };
 
 export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminPanelProps) {
   const [studentName, setStudentName] = useState("");
+  const [selectedColor, setSelectedColor] = useState(walletColors[0]);
 
   const handleAddClick = () => {
-    onAddStudent(studentName);
+    onAddStudent(studentName, selectedColor);
     setStudentName("");
   };
 
@@ -27,7 +30,7 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
         <CardTitle className="font-headline text-xl">Teacher Controls</CardTitle>
         <CardDescription>Manage students and simulate economic events.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="student-name">New Student Name</Label>
           <div className="flex gap-2">
@@ -42,6 +45,25 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
               <Plus className="mr-2 h-4 w-4" /> Add
             </Button>
           </div>
+        </div>
+        <div className="space-y-2">
+            <Label>Student Wallet Color</Label>
+            <div className="flex flex-wrap gap-2">
+                {walletColors.map(color => (
+                    <button
+                        key={color}
+                        type="button"
+                        className={cn(
+                            "h-8 w-8 rounded-full border-2 transition-transform",
+                            selectedColor === color ? "ring-2 ring-primary ring-offset-2 scale-110" : "hover:scale-110",
+                            color
+                        )}
+                        style={{ backgroundColor: color.startsWith('bg-') ? undefined : color}}
+                        onClick={() => setSelectedColor(color)}
+                        aria-label={`Select color ${color}`}
+                    />
+                ))}
+            </div>
         </div>
       </CardContent>
       <CardFooter>
