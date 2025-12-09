@@ -112,18 +112,18 @@
 
   .currency-symbol {
     position: absolute;
-    font-size: 1.5rem;
-    color: hsla(0, 0%, 100%, 0.2);
+    font-size: 2rem;
+    color: hsla(0, 0%, 100%, 0.4);
     animation: float 4s ease-in-out infinite;
     animation-delay: calc(-0.5s * var(--i));
   }
   @keyframes float {
     0%, 100% {
-      transform: translateY(-100%) translateX(calc(100% * var(--i) * 0.5)) scale(0.5);
+      transform: translateY(-100%) translateX(calc(100% * var(--i) * 0.5)) scale(0.8);
       opacity: 0;
     }
     50% {
-      transform: translateY(100%) translateX(calc(-100% * var(--i) * 0.5)) scale(1.5);
+      transform: translateY(100%) translateX(calc(-100% * var(--i) * 0.5)) scale(2);
       opacity: 1;
     }
   }
