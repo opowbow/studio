@@ -80,7 +80,7 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
         </Collapsible>
       </CardContent>
       <CardFooter>
-        <Button onClick={onPrintMoney} disabled={isBankRunning} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+        <Button onClick={onPrintMoney} disabled={isBankRunning} className="w-full" style={{ backgroundColor: 'hsl(142.1 76.2% 36.3%)', color: 'hsl(0 0% 98%)' }}>
           {isBankRunning ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
