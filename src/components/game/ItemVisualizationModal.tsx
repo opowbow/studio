@@ -28,10 +28,16 @@ export function ItemVisualizationModal({ item, isOpen, onClose }: ItemVisualizat
       
       getVisualizedItem(item.name, item.popularity)
         .then(setImageUrl)
-        .catch(err => setError(err.message))
+        .catch(err => {
+          setError(err.message);
+          // Fallback to item's original image
+          setImageUrl(item.image);
+        })
         .finally(() => setIsLoading(false));
     }
   }, [isOpen, item]);
+
+  const showFallbackImage = !!(error && imageUrl);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -44,7 +50,7 @@ export function ItemVisualizationModal({ item, isOpen, onClose }: ItemVisualizat
         </DialogHeader>
         <div className="my-4 aspect-video w-full flex items-center justify-center">
             {isLoading && <Skeleton className="h-full w-full rounded-md" />}
-            {error && (
+            {error && !showFallbackImage && (
                  <Alert variant="destructive">
                     <AlertTriangle className="h-4 w-4" />
                     <AlertTitle>Visualization Failed</AlertTitle>
@@ -52,13 +58,26 @@ export function ItemVisualizationModal({ item, isOpen, onClose }: ItemVisualizat
                 </Alert>
             )}
             {imageUrl && !isLoading && (
-                <Image 
-                    src={imageUrl} 
-                    alt={`AI visualization of ${item?.name}`} 
-                    width={550}
-                    height={310}
-                    className="rounded-lg object-cover" 
-                />
+                <div className="w-full h-full relative">
+                   {showFallbackImage && (
+                     <div className="absolute top-2 left-2 z-10">
+                        <Alert variant="destructive" className="bg-destructive/80 text-destructive-foreground backdrop-blur-sm">
+                            <AlertTriangle className="h-4 w-4" />
+                            <AlertTitle className="text-destructive-foreground">Visualization Failed</AlertTitle>
+                            <AlertDescription className="text-destructive-foreground/90">
+                                AI could not generate an image. Showing original item.
+                            </AlertDescription>
+                        </Alert>
+                     </div>
+                   )}
+                    <Image 
+                        src={imageUrl} 
+                        alt={`AI visualization of ${item?.name}`} 
+                        width={550}
+                        height={310}
+                        className="rounded-lg object-cover w-full h-full" 
+                    />
+                </div>
             )}
         </div>
       </DialogContent>

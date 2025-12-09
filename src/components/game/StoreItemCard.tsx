@@ -49,7 +49,7 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent }
         </div>
       </CardContent>
       <CardFooter className="flex-col sm:flex-row gap-2">
-        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-pink-400 hover:bg-pink-500 text-white">
+        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
           <ShoppingCart className="mr-2 h-4 w-4" />
           Buy
         </Button>
