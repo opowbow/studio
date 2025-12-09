@@ -1,0 +1,25 @@
+export type Transaction = {
+  id: string;
+  type: 'initial' | 'inflation' | 'purchase';
+  description: string;
+  amount: number;
+  date: string;
+};
+
+export type Student = {
+  id: string;
+  name: string;
+  wallet: number;
+  transactions: Transaction[];
+  justUpdated?: 'positive' | 'negative';
+};
+
+export type Item = {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  imageHint: string;
+  popularity: number;
+  priceJustChanged?: boolean;
+};

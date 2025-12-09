@@ -1,3 +1,178 @@
+"use client";
+
+import { useState } from "react";
+import type { Student, Item, Transaction } from "@/app/lib/types";
+import { initialItems } from "@/app/lib/data";
+import { useToast } from "@/hooks/use-toast";
+import { getAdjustedPrices } from "@/app/actions";
+
+import { Header } from "@/components/Header";
+import { AdminPanel } from "@/components/game/AdminPanel";
+import { StudentList } from "@/components/game/StudentList";
+import { Storefront } from "@/components/game/Storefront";
+
 export default function Home() {
-  return <></>;
+  const [students, setStudents] = useState<Student[]>([]);
+  const [items, setItems] = useState<Item[]>(initialItems);
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
+  const [isBankRunning, setIsBankRunning] = useState(false);
+  const { toast } = useToast();
+
+  const handleAddStudent = (name: string) => {
+    if (name.trim() === "") {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Student name cannot be empty.",
+      });
+      return;
+    }
+    if (students.some(s => s.name.toLowerCase() === name.trim().toLowerCase())) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "A student with this name already exists.",
+        });
+        return;
+    }
+
+    const newStudentId = `student-${Date.now()}`;
+    const initialTransaction: Transaction = {
+      id: `tx-${Date.now()}`,
+      type: "initial",
+      description: "Initial deposit",
+      amount: 10,
+      date: new Date().toISOString(),
+    };
+    const newStudent: Student = {
+      id: newStudentId,
+      name: name.trim(),
+      wallet: 10,
+      transactions: [initialTransaction],
+      justUpdated: 'positive'
+    };
+    setStudents((prev) => [...prev, newStudent]);
+    setSelectedStudentId(newStudentId);
+
+    setTimeout(() => {
+        setStudents(prev => prev.map(s => s.id === newStudentId ? {...s, justUpdated: undefined} : s));
+    }, 1500)
+  };
+
+  const handlePrintMoney = async () => {
+    if (students.length === 0) {
+      toast({
+        variant: "destructive",
+        title: "No Students",
+        description: "Add at least one student before printing money.",
+      });
+      return;
+    }
+
+    setIsBankRunning(true);
+
+    const inflationTransaction: Omit<Transaction, 'id' | 'date'> = {
+        type: 'inflation',
+        description: 'Central Bank printed money',
+        amount: 10
+    };
+
+    setStudents(prev =>
+      prev.map(s => ({
+        ...s,
+        wallet: s.wallet + 10,
+        transactions: [
+          {...inflationTransaction, id: `tx-${s.id}-${Date.now()}`, date: new Date().toISOString()},
+          ...s.transactions
+        ],
+        justUpdated: 'positive'
+      }))
+    );
+    
+    try {
+      const adjustedPrices = await getAdjustedPrices(items);
+      setItems(prevItems => {
+        return prevItems.map(item => {
+          const adjusted = adjustedPrices.find(p => p.name === item.name);
+          return adjusted ? { ...item, price: adjusted.newPrice, priceJustChanged: true } : item;
+        });
+      });
+    } catch(error) {
+      toast({
+        variant: "destructive",
+        title: "AI Error",
+        description: error instanceof Error ? error.message : "An unknown error occurred.",
+      });
+    } finally {
+      setIsBankRunning(false);
+      setTimeout(() => {
+        setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
+        setItems(prev => prev.map(i => ({...i, priceJustChanged: false})))
+      }, 1500);
+    }
+  };
+
+  const handlePurchase = (itemId: string) => {
+    if (!selectedStudentId) {
+        toast({ variant: "destructive", title: "No student selected", description: "Please select a student to make a purchase." });
+        return;
+    }
+
+    const student = students.find(s => s.id === selectedStudentId);
+    const item = items.find(i => i.id === itemId);
+
+    if (!student || !item) {
+        toast({ variant: "destructive", title: "Error", description: "Could not find student or item." });
+        return;
+    }
+    
+    if (student.wallet < item.price) {
+        toast({ variant: "destructive", title: "Insufficient Funds", description: `${student.name} does not have enough coins.` });
+        return;
+    }
+
+    const purchaseTransaction: Transaction = {
+        id: `tx-purchase-${Date.now()}`,
+        type: 'purchase',
+        description: `Bought ${item.name}`,
+        amount: -item.price,
+        date: new Date().toISOString(),
+    };
+
+    setStudents(prev => prev.map(s => 
+        s.id === selectedStudentId ? {
+            ...s,
+            wallet: s.wallet - item.price,
+            transactions: [purchaseTransaction, ...s.transactions],
+            justUpdated: 'negative'
+        } : s
+    ));
+
+    setItems(prev => prev.map(i => 
+        i.id === itemId ? {...i, popularity: i.popularity + 1} : i
+    ));
+
+    setTimeout(() => {
+        setStudents(prev => prev.map(s => s.id === selectedStudentId ? {...s, justUpdated: undefined} : s));
+    }, 1500);
+  };
+  
+  const selectedStudent = students.find(s => s.id === selectedStudentId);
+
+  return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <Header />
+      <main className="flex-1 container mx-auto p-4 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-8">
+            <AdminPanel onAddStudent={handleAddStudent} onPrintMoney={handlePrintMoney} isBankRunning={isBankRunning} />
+            <Storefront items={items} selectedStudent={selectedStudent} onPurchase={handlePurchase} />
+          </div>
+          <div className="lg:col-span-1">
+            <StudentList students={students} selectedStudentId={selectedStudentId} onSelectStudent={setSelectedStudentId} />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }
