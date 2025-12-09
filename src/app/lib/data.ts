@@ -13,7 +13,7 @@ export const initialItems: Item[] = [
     id: "item-2",
     name: "Daffy Ducks",
     price: 4,
-    image: "https://images.unsplash.com/photo-1598555769073-584481b0a82b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    image: "https://images.unsplash.com/photo-1566576912381-de05f31139f7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     imageHint: "rubber duck",
     popularity: 0,
   },
