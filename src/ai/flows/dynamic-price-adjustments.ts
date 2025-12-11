@@ -41,19 +41,13 @@ const adjustPricesPrompt = ai.definePrompt({
   output: {schema: AdjustPricesOutputSchema},
   prompt: `You are an economic advisor for a classroom economy game.
 
-Based on the current inflation rate and the popularity of each item in the store, you will suggest new prices for each item.
+Your task is to double the price of every item to demonstrate the effects of inflation.
 
-Consider that higher inflation rates should lead to proportionally higher price increases. More popular items should also increase in price more than less popular ones.
+If an item has a price of 0, its new price should be 2. Otherwise, the new price is simply the current price multiplied by 2.
 
-Ensure that the new prices are reasonable and make sense within the context of a classroom economy. If an item has low popularity, its price can remain the same or increase only slightly, even with inflation. New prices should always be whole numbers.
-
-Here's the current situation:
-
-Inflation Rate: {{{inflationRate}}}
-
-Items:
+Here are the items:
 {{#each items}}
-- Name: {{{name}}}, Current Price: {{{price}}}, Popularity: {{{popularity}}}
+- Name: {{{name}}}, Current Price: {{{price}}}
 {{/each}}
 
 Return a JSON array of objects, where each object has the item name, and newPrice.
