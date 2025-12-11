@@ -109,10 +109,12 @@
 
   @keyframes flash-negative {
     0%, 100% {
-      @apply text-foreground bg-transparent;
+      color: hsl(var(--foreground));
+      background-color: transparent;
     }
     25%, 75% {
-      @apply text-red-500 bg-red-100;
+      color: hsl(var(--destructive));
+      background-color: hsla(var(--destructive), 0.1);
     }
   }
 
@@ -213,3 +215,4 @@
       0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
   }
 }
+    
