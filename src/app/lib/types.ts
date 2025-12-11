@@ -1,3 +1,4 @@
+
 export type Transaction = {
   id: string;
   type: 'initial' | 'inflation' | 'purchase';
@@ -30,5 +31,6 @@ export type StorefrontProps = {
     items: Item[];
     selectedStudent: Student | undefined;
     onPurchase: (itemId: string) => void;
+    onVisualize: (item: Item) => void;
     priceAnimationColor: string;
 };

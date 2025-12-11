@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,6 +10,7 @@ import { Header } from "@/components/Header";
 import { AdminPanel } from "@/components/game/AdminPanel";
 import { StudentList } from "@/components/game/StudentList";
 import { Storefront } from "@/components/game/Storefront";
+import { ItemVisualizationModal } from "@/components/game/ItemVisualizationModal";
 
 const initialStudent: Student = {
     id: `student-joan-byers`,
@@ -34,6 +36,7 @@ export default function Home() {
   const [isBankRunning, setIsBankRunning] = useState(false);
   const [priceAnimationColorIndex, setPriceAnimationColorIndex] = useState(0);
   const { toast } = useToast();
+  const [visualizingItem, setVisualizingItem] = useState<Item | null>(null);
 
   const handleAddStudent = (name: string, color: string) => {
     if (name.trim() === "") {
@@ -124,11 +127,6 @@ export default function Home() {
     setTimeout(() => {
       setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
     }, 1500);
-
-    // We no longer remove the priceJustChanged flag so the animation is constant
-    // setTimeout(() => {
-    //   setItems(prev => prev.map(i => ({...i, priceJustChanged: false})));
-    // }, 1500);
   };
 
   const handlePurchase = (itemId: string) => {
@@ -181,6 +179,10 @@ export default function Home() {
     }, 1500);
   };
   
+  const handleVisualizeItem = (item: Item) => {
+    setVisualizingItem(item);
+  };
+
   const selectedStudent = students.find(s => s.id === selectedStudentId);
   const priceAnimationColor = animationColors[priceAnimationColorIndex];
 
@@ -191,13 +193,24 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <AdminPanel onAddStudent={handleAddStudent} onPrintMoney={handlePrintMoney} isBankRunning={isBankRunning} />
-            <Storefront items={items} selectedStudent={selectedStudent} onPurchase={handlePurchase} priceAnimationColor={priceAnimationColor} />
+            <Storefront 
+              items={items} 
+              selectedStudent={selectedStudent} 
+              onPurchase={handlePurchase} 
+              onVisualize={handleVisualizeItem}
+              priceAnimationColor={priceAnimationColor} 
+            />
           </div>
           <div className="lg:col-span-1">
             <StudentList students={students} selectedStudentId={selectedStudentId} onSelectStudent={setSelectedStudentId} />
           </div>
         </div>
       </main>
+      <ItemVisualizationModal 
+        isOpen={!!visualizingItem} 
+        onClose={() => setVisualizingItem(null)}
+        item={visualizingItem}
+      />
     </div>
   );
 }

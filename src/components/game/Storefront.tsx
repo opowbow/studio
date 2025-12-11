@@ -1,10 +1,11 @@
+
 "use client";
 
 import type { StorefrontProps } from "@/app/lib/types";
 import { StoreItemCard } from "@/components/game/StoreItemCard";
 import { Card, CardContent } from "@/components/ui/card";
 
-export function Storefront({ items, selectedStudent, onPurchase, priceAnimationColor }: StorefrontProps) {
+export function Storefront({ items, selectedStudent, onPurchase, onVisualize, priceAnimationColor }: StorefrontProps) {
 
   return (
     <>
@@ -25,6 +26,7 @@ export function Storefront({ items, selectedStudent, onPurchase, priceAnimationC
                     item={item}
                     selectedStudent={selectedStudent}
                     onPurchase={onPurchase}
+                    onVisualize={onVisualize}
                     priceAnimationColor={priceAnimationColor}
                 />
                 ))}

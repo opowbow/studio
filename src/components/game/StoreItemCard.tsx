@@ -1,9 +1,10 @@
+
 "use client";
 
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Coins, ShoppingCart, Package } from "lucide-react";
+import { Coins, ShoppingCart, Package, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { Item, Student } from "@/app/lib/types";
@@ -11,11 +12,12 @@ import type { Item, Student } from "@/app/lib/types";
 type StoreItemCardProps = {
   item: Item;
   onPurchase: (itemId: string) => void;
+  onVisualize: (item: Item) => void;
   selectedStudent: Student | undefined;
   priceAnimationColor: string;
 };
 
-export function StoreItemCard({ item, onPurchase, selectedStudent, priceAnimationColor }: StoreItemCardProps) {
+export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, priceAnimationColor }: StoreItemCardProps) {
   const canAfford = selectedStudent ? selectedStudent.wallet >= item.price : false;
   const isOutOfStock = item.stock <= 0;
   const isPurchaseDisabled = !selectedStudent || !canAfford || isOutOfStock;
@@ -34,7 +36,7 @@ export function StoreItemCard({ item, onPurchase, selectedStudent, priceAnimatio
             </Badge>
         </div>
       </CardHeader>
-      <CardContent className="flex-grow">
+      <CardContent className="flex-grow flex flex-col">
         <div className="aspect-video overflow-hidden rounded-md border">
           <Image
             src={item.image}
@@ -45,23 +47,23 @@ export function StoreItemCard({ item, onPurchase, selectedStudent, priceAnimatio
             data-ai-hint={item.imageHint}
           />
         </div>
-        <div className="mt-4 flex justify-between items-center">
+        <div className="mt-4 flex justify-between items-center flex-grow">
             <div
-                className={cn(
-                    "flex items-center font-bold text-xl rounded-md px-2 py-1 -ml-2",
-                    item.priceJustChanged && priceAnimationColor
-                )}
+                className="flex items-center font-bold text-xl rounded-md"
             >
                 <Coins className="mr-2 h-5 w-5 text-yellow-500" />
-                <span>{item.price}</span>
+                <span className={cn(item.priceJustChanged && priceAnimationColor)}>{item.price}</span>
             </div>
           <Badge variant={item.popularity > 5 ? "destructive" : "secondary"}>Popularity: {item.popularity}</Badge>
         </div>
       </CardContent>
-      <CardFooter className="flex-col sm:flex-row gap-2">
-        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-primary hover:bg-primary/90 text-white text-lg font-bold">
+      <CardFooter className="flex-col sm:flex-row gap-2 items-stretch">
+        <Button onClick={() => onPurchase(item.id)} disabled={isPurchaseDisabled} className="w-full bg-primary hover:bg-primary/90 text-white font-bold flex-grow">
           <ShoppingCart className="mr-2 h-4 w-4" />
           {isOutOfStock ? "Out of Stock" : "Buy"}
+        </Button>
+        <Button onClick={() => onVisualize(item)} variant="outline" size="icon" className="w-full sm:w-auto" aria-label="Visualize Popularity">
+            <Eye className="h-4 w-4" />
         </Button>
       </CardFooter>
     </Card>
