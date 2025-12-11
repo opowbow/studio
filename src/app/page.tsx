@@ -103,7 +103,6 @@ export default function Home() {
     setIsBankRunning(false);
     setTimeout(() => {
       setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
-      setItems(prev => prev.map(i => ({...i, priceJustChanged: false})))
     }, 1500);
   };
 

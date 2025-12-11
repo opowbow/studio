@@ -86,7 +86,7 @@
 
 @layer utilities {
   .flash-positive {
-    animation: flash-positive 1.5s ease-out;
+    animation: flash-positive 1.5s ease-out infinite;
   }
   .flash-negative {
     animation: flash-negative 1.5s ease-out;
