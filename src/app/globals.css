@@ -162,7 +162,7 @@
   width: 7ch;
   white-space: nowrap;
   overflow: hidden;
-  animation: market-animation 8s steps(6) infinite;
+  animation: market-animation 8s steps(7) infinite;
 }
 
 @keyframes market-animation {
