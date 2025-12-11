@@ -171,15 +171,15 @@
     border-right-color: transparent;
   }
   /* Typing */
-  10%, 20%, 30%, 40%, 50%, 60% {
+  1%, 6%, 11%, 16%, 21%, 26% {
     border-right-color: white;
   }
-  20% { width: 1ch; }
-  30% { width: 2ch; }
-  40% { width: 3ch; }
-  50% { width: 4ch; }
-  60% { width: 5ch; }
-  70% { width: 6ch; }
+  5% { width: 1ch; }
+  10% { width: 2ch; }
+  15% { width: 3ch; }
+  20% { width: 4ch; }
+  25% { width: 5ch; }
+  30% { width: 6ch; }
   /* Full word, blinking cursor */
   71%, 75%, 79%, 83% {
     width: 7ch;
