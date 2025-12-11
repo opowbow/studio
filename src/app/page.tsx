@@ -10,10 +10,25 @@ import { AdminPanel } from "@/components/game/AdminPanel";
 import { StudentList } from "@/components/game/StudentList";
 import { Storefront } from "@/components/game/Storefront";
 
+const initialStudent: Student = {
+    id: `student-joan-byers`,
+    name: "Joan Byers",
+    wallet: 10,
+    transactions: [{
+        id: `tx-initial-joan`,
+        type: "initial",
+        description: "Initial deposit",
+        amount: 10,
+        date: new Date().toISOString(),
+    }],
+    color: '#f97316', // orange-500
+    justUpdated: undefined
+};
+
 export default function Home() {
-  const [students, setStudents] = useState<Student[]>([]);
+  const [students, setStudents] = useState<Student[]>([initialStudent]);
   const [items, setItems] = useState<Item[]>(initialItems);
-  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(initialStudent.id);
   const [isBankRunning, setIsBankRunning] = useState(false);
   const { toast } = useToast();
 
@@ -105,9 +120,10 @@ export default function Home() {
       setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
     }, 1500);
 
-    setTimeout(() => {
-      setItems(prev => prev.map(i => ({...i, priceJustChanged: false})));
-    }, 1500);
+    // We no longer remove the priceJustChanged flag so the animation is constant
+    // setTimeout(() => {
+    //   setItems(prev => prev.map(i => ({...i, priceJustChanged: false})));
+    // }, 1500);
   };
 
   const handlePurchase = (itemId: string) => {
