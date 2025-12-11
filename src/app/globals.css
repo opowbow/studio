@@ -167,7 +167,7 @@
 
 @keyframes market-animation {
   0% {
-    width: 0;
+    width: 0ch;
     border-right-color: transparent;
   }
   /* Typing */
@@ -181,6 +181,9 @@
   25% { width: 5ch; }
   30% { width: 6ch; }
   /* Full word, blinking cursor */
+  31%, 70% {
+    width: 7ch;
+  }
   71%, 75%, 79%, 83% {
     width: 7ch;
     border-right-color: white;
