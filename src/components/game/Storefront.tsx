@@ -12,14 +12,36 @@ export function Storefront({ items, selectedStudent, onPurchase, onVisualize, pr
       <Card 
         className="shadow-md overflow-hidden bg-card"
       >
-        <div className="relative bg-white pb-6">
-            <div className="bg-red-600 text-white flex items-center justify-center py-3">
-                <h1 className="text-4xl font-extrabold tracking-widest font-headline">MARKET</h1>
-            </div>
-            <div className="h-8 bg-repeat-x" style={{backgroundImage: "repeating-linear-gradient(-45deg, #ef4444, #ef4444 20px, white 20px, white 40px)", borderBottom: '4px solid #dc2626'}}></div>
+        <div className="relative bg-neutral-900 py-6 border-b-8 border-neutral-700" style={{
+            boxShadow: 'inset 0 0 10px #000, 0 5px 10px rgba(0,0,0,0.5)',
+            imageRendering: 'pixelated'
+        }}>
+            <div 
+                className="absolute inset-0"
+                style={{
+                    backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,0,255,0.1) 1px, rgba(255,0,255,0.1) 2px), repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(255,0,255,0.1) 1px, rgba(255,0,255,0.1) 2px)',
+                    backgroundSize: '3px 3px',
+                }}
+            />
+            <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-t from-transparent to-black/50" />
+            <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-b from-transparent to-black/50" />
+            
+            <h1 className="relative text-center font-arcade text-5xl text-white" style={{
+                textShadow: `
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 15px #00f,
+                    0 0 20px #00f,
+                    0 0 25px #00f,
+                    0 0 30px #00f,
+                    0 0 35px #00f
+                `
+            }}>
+                MARKET
+            </h1>
         </div>
         <CardContent className="bg-card">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-6">
                 {items.map((item) => (
                 <StoreItemCard
                     key={item.id}
