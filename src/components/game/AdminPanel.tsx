@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -5,18 +6,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Plus, Banknote, ChevronDown } from "lucide-react";
+import { Loader2, Plus, Banknote, ChevronDown, RotateCcw } from "lucide-react";
 import { walletColors } from "@/app/lib/colors";
 import { cn } from "@/lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Separator } from "@/components/ui/separator";
+
 
 type AdminPanelProps = {
   onAddStudent: (name: string, color: string) => void;
   onPrintMoney: () => void;
   isBankRunning: boolean;
+  onResetGame: () => void;
 };
 
-export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminPanelProps) {
+export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning, onResetGame }: AdminPanelProps) {
   const [studentName, setStudentName] = useState("");
   const [selectedColor, setSelectedColor] = useState(walletColors[0]);
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
@@ -79,7 +83,7 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex-col gap-2">
         <Button 
             onClick={onPrintMoney} 
             disabled={isBankRunning} 
@@ -106,6 +110,10 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning }: AdminP
                 <span className="currency-symbol" style={{'--i': 6} as React.CSSProperties}>€</span>
             </div>
           )}
+        </Button>
+        <Button onClick={onResetGame} variant="destructive" className="w-full">
+            <RotateCcw className="mr-2 h-4 w-4" />
+            Reset Game
         </Button>
       </CardFooter>
     </Card>

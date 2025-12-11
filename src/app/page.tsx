@@ -11,6 +11,7 @@ import { AdminPanel } from "@/components/game/AdminPanel";
 import { StudentList } from "@/components/game/StudentList";
 import { Storefront } from "@/components/game/Storefront";
 import { ItemVisualizationModal } from "@/components/game/ItemVisualizationModal";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const initialStudent: Student = {
     id: `student-joan-byers`,
@@ -37,6 +38,8 @@ export default function Home() {
   const [priceAnimationColorIndex, setPriceAnimationColorIndex] = useState(0);
   const { toast } = useToast();
   const [visualizingItem, setVisualizingItem] = useState<Item | null>(null);
+  const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
+
 
   const handleAddStudent = (name: string, color: string) => {
     if (name.trim() === "") {
@@ -117,7 +120,7 @@ export default function Home() {
         if (newPrice > item.price) {
           return { ...item, price: newPrice, priceJustChanged: true };
         }
-        return { ...item, priceJustChanged: false };
+        return { ...item, price: newPrice, priceJustChanged: false };
       });
     });
 
@@ -183,6 +186,41 @@ export default function Home() {
     setVisualizingItem(item);
   };
 
+  const handleResetGame = () => {
+    setIsResetConfirmOpen(false);
+    
+    // Reset items to their initial state
+    setItems(initialItems.map(item => ({...item, priceJustChanged: false})));
+
+    // Reset students' wallets and transactions
+    setStudents(prevStudents => 
+      prevStudents.map(student => ({
+        ...student,
+        wallet: 10,
+        transactions: [{
+          id: `tx-reset-${student.id}-${Date.now()}`,
+          type: 'initial',
+          description: 'Game reset - Initial deposit',
+          amount: 10,
+          date: new Date().toISOString(),
+        }],
+        justUpdated: 'positive'
+      }))
+    );
+    
+    // Reset animation color
+    setPriceAnimationColorIndex(0);
+
+    toast({
+        title: "Game Reset",
+        description: "The classroom economy has been reset to its starting state.",
+    });
+
+    setTimeout(() => {
+        setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
+    }, 1500);
+  };
+
   const selectedStudent = students.find(s => s.id === selectedStudentId);
   const priceAnimationColor = animationColors[priceAnimationColorIndex];
 
@@ -192,7 +230,12 @@ export default function Home() {
       <main className="flex-1 container mx-auto p-4 md:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <AdminPanel onAddStudent={handleAddStudent} onPrintMoney={handlePrintMoney} isBankRunning={isBankRunning} />
+            <AdminPanel 
+              onAddStudent={handleAddStudent} 
+              onPrintMoney={handlePrintMoney} 
+              isBankRunning={isBankRunning}
+              onResetGame={() => setIsResetConfirmOpen(true)}
+            />
             <Storefront 
               items={items} 
               selectedStudent={selectedStudent} 
@@ -211,6 +254,20 @@ export default function Home() {
         onClose={() => setVisualizingItem(null)}
         item={visualizingItem}
       />
+      <AlertDialog open={isResetConfirmOpen} onOpenChange={setIsResetConfirmOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure you want to reset the game?</AlertDialogTitle>
+            <AlertDialogDescription>
+                This will reset all student wallets to 10 coins and all item prices to their original values. This action cannot be undone.
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleResetGame}>Yes, Reset Game</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
