@@ -48,7 +48,7 @@ export function StoreItemCard({ item, onPurchase, selectedStudent, priceAnimatio
         <div className="mt-4 flex justify-between items-center">
             <div
                 className={cn(
-                    "flex items-center text-xl font-bold transition-all duration-500 rounded-md px-2 py-1 -ml-2",
+                    "flex items-center font-bold text-xl rounded-md px-2 py-1 -ml-2",
                     item.priceJustChanged && priceAnimationColor
                 )}
             >
