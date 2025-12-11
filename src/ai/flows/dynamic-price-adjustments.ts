@@ -39,20 +39,28 @@ const adjustPricesPrompt = ai.definePrompt({
   name: 'adjustPricesPrompt',
   input: {schema: AdjustPricesInputSchema},
   output: {schema: AdjustPricesOutputSchema},
-  prompt: `You are an economic advisor for a classroom economy game.
+  prompt: `You are an economic advisor for a classroom economy game. Your task is to adjust item prices to demonstrate inflation.
 
-Your task is to double the price of every item to demonstrate the effects of inflation.
+You will receive a list of items. For each item, you must double its current price.
+- If an item's price is 0, its new price should be 2.
+- Otherwise, the new price is the current price multiplied by 2.
 
-If an item has a price of 0, its new price should be 2. Otherwise, the new price is simply the current price multiplied by 2.
+Respond with ONLY a valid JSON array of objects, where each object contains the item's 'name' and its 'newPrice'. Do not include any other text, commentary, or formatting.
 
-Here are the items:
+Example input items:
+- Name: "Pencil", Current Price: 1
+- Name: "Eraser", Current Price: 0
+
+Example JSON output:
+[
+  {"name": "Pencil", "newPrice": 2},
+  {"name": "Eraser", "newPrice": 2}
+]
+
+Here are the items to process:
 {{#each items}}
 - Name: {{{name}}}, Current Price: {{{price}}}
 {{/each}}
-
-Return a JSON array of objects, where each object has the item name, and newPrice.
-
-Be sure the newPrice is formatted as a number.
 `,
 });
 
@@ -64,6 +72,9 @@ const adjustPricesFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await adjustPricesPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('AI did not return an output for price adjustment.');
+    }
+    return output;
   }
 );
