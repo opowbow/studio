@@ -159,43 +159,63 @@
 /* Arcade Banner Animation */
 .market-banner-text {
   position: relative;
-  width: 7ch; /* Width for 'MARKET' plus a bit for the cursor */
-  overflow: hidden;
+  width: 7ch;
   white-space: nowrap;
-  animation:
-    typing 1.5s steps(6, end),
-    blink-caret .75s step-end 3 forwards,
-    flash-neon 1s ease-in-out 3s 2;
-  animation-iteration-count: infinite;
+  overflow: hidden;
+  animation: market-animation 8s steps(6) infinite;
 }
 
-@keyframes typing {
-  from { width: 0 }
-  to { width: 7ch }
-}
-
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: white; }
-}
-
-@keyframes flash-neon {
-  0%, 100% {
-    text-shadow: 
-      0 0 5px #fff,
-      0 0 10px #fff,
-      0 0 15px #00f,
-      0 0 20px #00f,
-      0 0 25px #00f,
-      0 0 30px #00f,
-      0 0 35px #00f;
+@keyframes market-animation {
+  0% {
+    width: 0;
+    border-right-color: transparent;
   }
-  50% {
+  /* Typing */
+  10%, 20%, 30%, 40%, 50%, 60% {
+    border-right-color: white;
+  }
+  20% { width: 1ch; }
+  30% { width: 2ch; }
+  40% { width: 3ch; }
+  50% { width: 4ch; }
+  60% { width: 5ch; }
+  70% { width: 6ch; }
+  /* Full word, blinking cursor */
+  71%, 75%, 79%, 83% {
+    width: 7ch;
+    border-right-color: white;
+  }
+  73%, 77%, 81% {
+    width: 7ch;
+    border-right-color: transparent;
+  }
+  /* Flashing word */
+  85% {
+    width: 7ch;
+    border-right-color: transparent;
+    text-shadow: 
+      0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
+      0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
+  }
+  87% {
+    width: 7ch;
+    border-right-color: transparent;
     text-shadow:
-      0 0 10px #fff,
-      0 0 20px #ff0,
-      0 0 30px #ff0,
-      0 0 40px #ff0,
-      0 0 50px #ff0;
+      0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #ff0, 0 0 40px #ff0, 0 0 50px #ff0;
+  }
+  89%, 91% {
+    width: 7ch;
+    border-right-color: transparent;
+    text-shadow: 
+      0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
+      0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
+  }
+  /* Pause with static word */
+  92%, 100% {
+    width: 7ch;
+    border-right-color: transparent;
+    text-shadow: 
+      0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
+      0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
   }
 }
