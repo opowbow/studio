@@ -111,7 +111,7 @@ export function AdminPanel({ onAddStudent, onPrintMoney, isBankRunning, onResetG
             </div>
           )}
         </Button>
-        <Button onClick={onResetGame} variant="destructive" className="w-full">
+        <Button onClick={onResetGame} variant="destructive" className="w-full text-lg font-bold bg-neutral-300 hover:bg-neutral-400 text-neutral-800">
             <RotateCcw className="mr-2 h-4 w-4" />
             Reset Game
         </Button>
