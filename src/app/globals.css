@@ -86,7 +86,7 @@
 
 @layer utilities {
   .flash-positive {
-    animation: flash-positive 1.5s ease-out infinite;
+    animation: firework 0.7s ease-out forwards, flash-positive 1.5s ease-out;
   }
   .flash-negative {
     animation: flash-negative 1.5s ease-out;
@@ -109,6 +109,21 @@
     }
     25%, 75% {
       @apply text-red-500 bg-red-100;
+    }
+  }
+
+  @keyframes firework {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
     }
   }
 

@@ -104,6 +104,10 @@ export default function Home() {
     setTimeout(() => {
       setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
     }, 1500);
+
+    setTimeout(() => {
+      setItems(prev => prev.map(i => ({...i, priceJustChanged: false})));
+    }, 1500);
   };
 
   const handlePurchase = (itemId: string) => {
