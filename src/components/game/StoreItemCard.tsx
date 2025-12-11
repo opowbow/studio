@@ -49,7 +49,7 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, 
         </div>
         <div className="mt-4 flex justify-between items-center flex-grow">
             <div
-                className="flex items-center font-bold text-xl rounded-md"
+                className="flex items-center font-bold text-xl"
             >
                 <Coins className="mr-2 h-5 w-5 text-yellow-500" />
                 <span className={cn(item.priceJustChanged && priceAnimationColor)}>{item.price}</span>
