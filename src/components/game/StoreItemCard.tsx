@@ -12,9 +12,10 @@ type StoreItemCardProps = {
   item: Item;
   onPurchase: (itemId: string) => void;
   selectedStudent: Student | undefined;
+  priceAnimationColor: string;
 };
 
-export function StoreItemCard({ item, onPurchase, selectedStudent }: StoreItemCardProps) {
+export function StoreItemCard({ item, onPurchase, selectedStudent, priceAnimationColor }: StoreItemCardProps) {
   const canAfford = selectedStudent ? selectedStudent.wallet >= item.price : false;
   const isOutOfStock = item.stock <= 0;
   const isPurchaseDisabled = !selectedStudent || !canAfford || isOutOfStock;
@@ -48,7 +49,7 @@ export function StoreItemCard({ item, onPurchase, selectedStudent }: StoreItemCa
             <div
                 className={cn(
                     "flex items-center text-xl font-bold transition-all duration-500 rounded-md px-2 py-1 -ml-2",
-                    item.priceJustChanged && "flash-positive"
+                    item.priceJustChanged && priceAnimationColor
                 )}
             >
                 <Coins className="mr-2 h-5 w-5 text-yellow-500" />

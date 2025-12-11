@@ -25,3 +25,10 @@ export type Item = {
   stock: number;
   priceJustChanged?: boolean;
 };
+
+export type StorefrontProps = {
+    items: Item[];
+    selectedStudent: Student | undefined;
+    onPurchase: (itemId: string) => void;
+    priceAnimationColor: string;
+};

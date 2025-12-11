@@ -25,11 +25,14 @@ const initialStudent: Student = {
     justUpdated: undefined
 };
 
+const animationColors = ["flash-red", "flash-green", "flash-yellow", "flash-purple", "flash-pink", "flash-blue"];
+
 export default function Home() {
   const [students, setStudents] = useState<Student[]>([initialStudent]);
   const [items, setItems] = useState<Item[]>(initialItems);
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(initialStudent.id);
   const [isBankRunning, setIsBankRunning] = useState(false);
+  const [priceAnimationColorIndex, setPriceAnimationColorIndex] = useState(0);
   const { toast } = useToast();
 
   const handleAddStudent = (name: string, color: string) => {
@@ -115,6 +118,8 @@ export default function Home() {
       });
     });
 
+    setPriceAnimationColorIndex((prevIndex) => (prevIndex + 1) % animationColors.length);
+
     setIsBankRunning(false);
     setTimeout(() => {
       setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
@@ -177,6 +182,7 @@ export default function Home() {
   };
   
   const selectedStudent = students.find(s => s.id === selectedStudentId);
+  const priceAnimationColor = animationColors[priceAnimationColorIndex];
 
   return (
     <div className="flex flex-col min-h-screen bg-yellow-100">
@@ -185,7 +191,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <AdminPanel onAddStudent={handleAddStudent} onPrintMoney={handlePrintMoney} isBankRunning={isBankRunning} />
-            <Storefront items={items} selectedStudent={selectedStudent} onPurchase={handlePurchase} />
+            <Storefront items={items} selectedStudent={selectedStudent} onPurchase={handlePurchase} priceAnimationColor={priceAnimationColor} />
           </div>
           <div className="lg:col-span-1">
             <StudentList students={students} selectedStudentId={selectedStudentId} onSelectStudent={setSelectedStudentId} />
