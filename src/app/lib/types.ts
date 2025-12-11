@@ -22,5 +22,6 @@ export type Item = {
   image: string;
   imageHint: string;
   popularity: number;
+  stock: number;
   priceJustChanged?: boolean;
 };

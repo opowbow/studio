@@ -94,10 +94,12 @@
 
   @keyframes flash-positive {
     0%, 100% {
-      @apply text-foreground bg-transparent;
+      transform: scale(1);
+      color: inherit;
     }
-    25%, 75% {
-      @apply text-green-500 bg-green-100;
+    50% {
+      transform: scale(1.1);
+      color: hsl(var(--destructive));
     }
   }
 

@@ -22,6 +22,7 @@ export const initialItems: Item[] = [
     price: 2,
     ...getImageData("item-1"),
     popularity: 0,
+    stock: 10,
   },
   {
     id: "item-3",
@@ -29,6 +30,7 @@ export const initialItems: Item[] = [
     price: 6,
     ...getImageData("item-3"),
     popularity: 0,
+    stock: 10,
   },
   {
     id: "item-4",
@@ -36,6 +38,7 @@ export const initialItems: Item[] = [
     price: 8,
     ...getImageData("item-4"),
     popularity: 0,
+    stock: 10,
   },
   {
     id: "item-5",
@@ -43,6 +46,7 @@ export const initialItems: Item[] = [
     price: 10,
     ...getImageData("item-5"),
     popularity: 0,
+    stock: 10,
   },
   {
     id: "item-6",
@@ -50,6 +54,7 @@ export const initialItems: Item[] = [
     price: 12,
     ...getImageData("item-6"),
     popularity: 0,
+    stock: 10,
   },
   {
     id: "item-7",
@@ -57,5 +62,6 @@ export const initialItems: Item[] = [
     price: 5,
     ...getImageData("item-7"),
     popularity: 0,
+    stock: 10,
   }
 ];

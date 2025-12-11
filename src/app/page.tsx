@@ -95,7 +95,10 @@ export default function Home() {
       setItems(prevItems => {
         return prevItems.map(item => {
           const adjusted = adjustedPrices.find(p => p.name === item.name);
-          return adjusted ? { ...item, price: adjusted.newPrice, priceJustChanged: true } : item;
+          if (adjusted && adjusted.newPrice > item.price) {
+            return { ...item, price: adjusted.newPrice, priceJustChanged: true };
+          }
+          return { ...item, priceJustChanged: false };
         });
       });
     } catch(error) {
@@ -127,6 +130,11 @@ export default function Home() {
         return;
     }
     
+    if (item.stock <= 0) {
+      toast({ variant: "destructive", title: "Out of Stock", description: `${item.name} is out of stock.` });
+      return;
+    }
+
     if (student.wallet < item.price) {
         toast({ variant: "destructive", title: "Insufficient Funds", description: `${student.name} does not have enough coins.` });
         return;
@@ -150,7 +158,7 @@ export default function Home() {
     ));
 
     setItems(prev => prev.map(i => 
-        i.id === itemId ? {...i, popularity: i.popularity + 1} : i
+        i.id === itemId ? {...i, popularity: i.popularity + 1, stock: i.stock - 1} : i
     ));
 
     setTimeout(() => {
