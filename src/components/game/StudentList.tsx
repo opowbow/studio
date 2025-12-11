@@ -17,7 +17,7 @@ type StudentListProps = {
 };
 
 export function StudentList({ students, selectedStudentId, onSelectStudent }: StudentListProps) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <Card className="shadow-md sticky top-24">
