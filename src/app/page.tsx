@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { Student, Item, Transaction } from "@/app/lib/types";
 import { initialItems } from "@/app/lib/data";
 import { useToast } from "@/hooks/use-toast";
-import { getAdjustedPrices } from "@/app/actions";
 
 import { Header } from "@/components/Header";
 import { AdminPanel } from "@/components/game/AdminPanel";
@@ -90,30 +89,22 @@ export default function Home() {
       }))
     );
     
-    try {
-      const adjustedPrices = await getAdjustedPrices(items);
-      setItems(prevItems => {
-        return prevItems.map(item => {
-          const adjusted = adjustedPrices.find(p => p.name === item.name);
-          if (adjusted && adjusted.newPrice > item.price) {
-            return { ...item, price: adjusted.newPrice, priceJustChanged: true };
-          }
-          return { ...item, priceJustChanged: false };
-        });
+    // Increase prices by 50%
+    setItems(prevItems => {
+      return prevItems.map(item => {
+        const newPrice = Math.ceil(item.price * 1.5);
+        if (newPrice > item.price) {
+          return { ...item, price: newPrice, priceJustChanged: true };
+        }
+        return { ...item, priceJustChanged: false };
       });
-    } catch(error) {
-      toast({
-        variant: "destructive",
-        title: "AI Error",
-        description: error instanceof Error ? error.message : "An unknown error occurred.",
-      });
-    } finally {
-      setIsBankRunning(false);
-      setTimeout(() => {
-        setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
-        setItems(prev => prev.map(i => ({...i, priceJustChanged: false})))
-      }, 1500);
-    }
+    });
+
+    setIsBankRunning(false);
+    setTimeout(() => {
+      setStudents(prev => prev.map(s => ({ ...s, justUpdated: undefined })));
+      setItems(prev => prev.map(i => ({...i, priceJustChanged: false})))
+    }, 1500);
   };
 
   const handlePurchase = (itemId: string) => {
