@@ -99,7 +99,7 @@
     }
     50% {
       transform: scale(1.1);
-      color: hsl(var(--destructive));
+      color: hsl(var(--destructive)) !important;
     }
   }
 
