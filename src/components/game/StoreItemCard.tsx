@@ -27,8 +27,8 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, 
 
   return (
     <Card className={cn(
-      "flex flex-col shadow-md hover:shadow-lg transition-shadow duration-300 bg-white",
-      isOutOfStock && "opacity-50 bg-neutral-100"
+      "flex flex-col shadow-md hover:shadow-lg transition-shadow duration-300",
+      isOutOfStock && "opacity-50 bg-card/50"
     )}>
       <CardHeader>
         <div className="flex justify-between items-center">

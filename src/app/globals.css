@@ -6,7 +6,7 @@
   :root {
     --background: 222.2 84% 4.9%; /* Dark Navy Blue */
     --foreground: 210 40% 98%; /* Light Gray */
-    --card: 222.2 84% 8%; /* Slightly Lighter Navy */
+    --card: 260 50% 12%; /* Dark Purple */
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
@@ -42,7 +42,7 @@
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 260 50% 12%; /* Dark Purple */
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
