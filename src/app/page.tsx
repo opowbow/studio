@@ -225,7 +225,7 @@ export default function Home() {
   const priceAnimationColor = animationColors[priceAnimationColorIndex];
 
   return (
-    <div className="flex flex-col min-h-screen bg-yellow-100">
+    <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 container mx-auto p-4 md:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
