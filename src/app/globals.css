@@ -155,3 +155,47 @@
   .currency-symbol:nth-child(5) { left: 90%; top: 70%; }
   .currency-symbol:nth-child(6) { left: 20%; top: 90%; }
 }
+
+/* Arcade Banner Animation */
+.market-banner-text {
+  position: relative;
+  width: 6.5ch; /* Width for 'MARKET' plus a bit for the cursor */
+  overflow: hidden;
+  white-space: nowrap;
+  animation:
+    typing 1.5s steps(6, end),
+    blink-caret .75s step-end 3 forwards,
+    flash-neon 1s ease-in-out 3s 2;
+  animation-iteration-count: infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 6.5ch }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: white; }
+}
+
+@keyframes flash-neon {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 15px #00f,
+      0 0 20px #00f,
+      0 0 25px #00f,
+      0 0 30px #00f,
+      0 0 35px #00f;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ff0,
+      0 0 30px #ff0,
+      0 0 40px #ff0,
+      0 0 50px #ff0;
+  }
+}
