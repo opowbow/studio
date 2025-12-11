@@ -244,14 +244,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 container mx-auto p-4 md:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            <AdminPanel 
-              onAddStudent={handleAddStudent} 
-              onPrintMoney={handlePrintMoney} 
-              isBankRunning={isBankRunning}
-              onResetGame={() => setIsResetConfirmOpen(true)}
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <div className="lg:col-span-3">
             <Storefront 
               items={items} 
               selectedStudent={selectedStudent} 
@@ -261,7 +255,13 @@ export default function Home() {
               onPriceChange={handlePriceChange}
             />
           </div>
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 space-y-8">
+            <AdminPanel 
+              onAddStudent={handleAddStudent} 
+              onPrintMoney={handlePrintMoney} 
+              isBankRunning={isBankRunning}
+              onResetGame={() => setIsResetConfirmOpen(true)}
+            />
             <StudentList students={students} selectedStudentId={selectedStudentId} onSelectStudent={setSelectedStudentId} />
           </div>
         </div>
