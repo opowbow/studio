@@ -27,7 +27,7 @@ const initialStudent: Student = {
     justUpdated: undefined
 };
 
-const animationColors = ["flash-red", "flash-green", "flash-yellow", "flash-purple", "flash-pink", "flash-blue"];
+const animationColors = ["#ef4444", "#22c55e", "#eab308", "#a855f7", "#ec4899", "#3b82f6"];
 
 export default function Home() {
   const [students, setStudents] = useState<Student[]>([initialStudent]);

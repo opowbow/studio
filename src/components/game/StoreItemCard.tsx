@@ -22,6 +22,9 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, 
   const isOutOfStock = item.stock <= 0;
   const isPurchaseDisabled = !selectedStudent || !canAfford || isOutOfStock;
 
+  const priceStyle = item.priceJustChanged ? { color: priceAnimationColor, display: 'inline-block' } : {};
+  const priceClassName = cn(item.priceJustChanged && "price-animation");
+
   return (
     <Card className={cn(
       "flex flex-col shadow-md hover:shadow-lg transition-shadow duration-300 bg-white",
@@ -48,11 +51,9 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, 
           />
         </div>
         <div className="mt-4 flex justify-between items-center flex-grow">
-            <div
-                className="flex items-center font-bold text-xl"
-            >
+            <div className="flex items-center font-bold text-xl">
                 <Coins className="mr-2 h-5 w-5 text-yellow-500" />
-                <span className={cn(item.priceJustChanged && priceAnimationColor)}>{item.price}</span>
+                <span style={priceStyle} className={priceClassName}>{item.price}</span>
             </div>
           <Badge variant={item.popularity > 5 ? "destructive" : "secondary"}>Popularity: {item.popularity}</Badge>
         </div>

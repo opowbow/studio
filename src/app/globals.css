@@ -92,21 +92,9 @@
     animation: flash-negative 1.5s ease-out;
   }
 
-  .flash-red { animation: firework 0.7s ease-out infinite, flash-red-anim 1.5s ease-out infinite; }
-  .flash-green { animation: firework 0.7s ease-out infinite, flash-green-anim 1.5s ease-out infinite; }
-  .flash-yellow { animation: firework 0.7s ease-out infinite, flash-yellow-anim 1.5s ease-out infinite; }
-  .flash-purple { animation: firework 0.7s ease-out infinite, flash-purple-anim 1.5s ease-out infinite; }
-  .flash-pink { animation: firework 0.7s ease-out infinite, flash-pink-anim 1.5s ease-out infinite; }
-  .flash-blue { animation: firework 0.7s ease-out infinite, flash-blue-anim 1.5s ease-out infinite; }
-
-
-  @keyframes flash-red-anim { 50% { color: #ef4444 !important; transform: scale(1.1); } }
-  @keyframes flash-green-anim { 50% { color: #22c55e !important; transform: scale(1.1); } }
-  @keyframes flash-yellow-anim { 50% { color: #eab308 !important; transform: scale(1.1); } }
-  @keyframes flash-purple-anim { 50% { color: #a855f7 !important; transform: scale(1.1); } }
-  @keyframes flash-pink-anim { 50% { color: #ec4899 !important; transform: scale(1.1); } }
-  @keyframes flash-blue-anim { 50% { color: #3b82f6 !important; transform: scale(1.1); } }
-
+  .price-animation {
+    animation: firework 1s ease-out infinite;
+  }
 
   @keyframes flash-positive {
     0%, 100% {
