@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Coins, ShoppingCart, Package, Eye } from "lucide-react";
+import { Coins, ShoppingCart, Package, Eye, ChevronUp, ChevronDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { Item, Student } from "@/app/lib/types";
@@ -15,9 +15,10 @@ type StoreItemCardProps = {
   onVisualize: (item: Item) => void;
   selectedStudent: Student | undefined;
   priceAnimationColor: string;
+  onPriceChange: (itemId: string, amount: number) => void;
 };
 
-export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, priceAnimationColor }: StoreItemCardProps) {
+export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, priceAnimationColor, onPriceChange }: StoreItemCardProps) {
   const canAfford = selectedStudent ? selectedStudent.wallet >= item.price : false;
   const isOutOfStock = item.stock <= 0;
   const isPurchaseDisabled = !selectedStudent || !canAfford || isOutOfStock;
@@ -54,6 +55,14 @@ export function StoreItemCard({ item, onPurchase, onVisualize, selectedStudent, 
             <div className="flex items-center font-bold text-xl">
                 <Coins className="mr-2 h-5 w-5 text-yellow-500" />
                 <span style={priceStyle} className={priceClassName}>{item.price}</span>
+            </div>
+            <div className="flex items-center gap-1">
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => onPriceChange(item.id, 1)}>
+                    <ChevronUp className="h-4 w-4" />
+                </Button>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => onPriceChange(item.id, -1)} disabled={item.price <= 0}>
+                    <ChevronDown className="h-4 w-4" />
+                </Button>
             </div>
           <Badge variant={item.popularity > 5 ? "destructive" : "secondary"}>Popularity: {item.popularity}</Badge>
         </div>

@@ -33,4 +33,5 @@ export type StorefrontProps = {
     onPurchase: (itemId: string) => void;
     onVisualize: (item: Item) => void;
     priceAnimationColor: string;
+    onPriceChange: (itemId: string, amount: number) => void;
 };

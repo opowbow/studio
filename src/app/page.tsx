@@ -132,6 +132,22 @@ export default function Home() {
     }, 1500);
   };
 
+  const handlePriceChange = (itemId: string, amount: number) => {
+    setItems(prevItems =>
+      prevItems.map(item => {
+        if (item.id === itemId) {
+          const newPrice = Math.max(0, item.price + amount); // Ensure price doesn't go below 0
+          return { ...item, price: newPrice, priceJustChanged: amount > 0 };
+        }
+        return item;
+      })
+    );
+     // Trigger animation color change on manual price update
+     if(amount > 0) {
+        setPriceAnimationColorIndex((prevIndex) => (prevIndex + 1) % animationColors.length);
+     }
+  };
+
   const handlePurchase = (itemId: string) => {
     if (!selectedStudentId) {
         toast({ variant: "destructive", title: "No student selected", description: "Please select a student to make a purchase." });
@@ -242,6 +258,7 @@ export default function Home() {
               onPurchase={handlePurchase} 
               onVisualize={handleVisualizeItem}
               priceAnimationColor={priceAnimationColor} 
+              onPriceChange={handlePriceChange}
             />
           </div>
           <div className="lg:col-span-1">
