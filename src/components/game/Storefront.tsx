@@ -27,7 +27,7 @@ export function Storefront({ items, selectedStudent, onPurchase, onVisualize, pr
             <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-b from-transparent to-black/50" />
             
             <div className="relative font-arcade text-5xl text-white">
-                <h1 className="market-banner-text border-r-4 border-transparent" style={{
+                <h1 className="market-banner-text" style={{
                     textShadow: `
                         0 0 5px #fff,
                         0 0 10px #fff,

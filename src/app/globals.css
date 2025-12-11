@@ -163,12 +163,12 @@
   white-space: nowrap;
   overflow: hidden;
   animation: market-animation 8s steps(7) infinite;
+  border-right: 4px solid transparent;
 }
 
 @keyframes market-animation {
   0% {
     width: 0ch;
-    border-right-color: transparent;
   }
   /* Typing */
   1%, 6%, 11%, 16%, 21%, 26% {
@@ -185,37 +185,28 @@
     width: 7ch;
   }
   71%, 75%, 79%, 83% {
-    width: 7ch;
     border-right-color: white;
   }
   73%, 77%, 81% {
-    width: 7ch;
     border-right-color: transparent;
   }
   /* Flashing word */
   85% {
-    width: 7ch;
-    border-right-color: transparent;
     text-shadow: 
       0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
       0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
   }
   87% {
-    width: 7ch;
-    border-right-color: transparent;
     text-shadow:
       0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #ff0, 0 0 40px #ff0, 0 0 50px #ff0;
   }
   89%, 91% {
-    width: 7ch;
-    border-right-color: transparent;
     text-shadow: 
       0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
       0 0 25px #00f, 0 0 30px #00f, 0 0 35px #00f;
   }
   /* Pause with static word */
   92%, 100% {
-    width: 7ch;
     border-right-color: transparent;
     text-shadow: 
       0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f, 0 0 20px #00f, 
